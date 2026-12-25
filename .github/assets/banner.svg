@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 320" role="img" aria-label="orchestration: one main agent, small trusted helpers">
+  <rect width="1280" height="320" fill="#0b0b0c"/>
+  <g fill="none" stroke="#2a2a2e" stroke-width="1">
+    <path d="M0 80H1280M0 160H1280M0 240H1280"/>
+  </g>
+  <circle cx="1040" cy="160" r="54" fill="none" stroke="#e8e6e1" stroke-width="2"/>
+  <circle cx="1040" cy="160" r="6" fill="#e8e6e1"/>
+  <circle cx="1150" cy="96" r="14" fill="none" stroke="#8a8a90" stroke-width="2"/>
+  <circle cx="1150" cy="224" r="14" fill="none" stroke="#8a8a90" stroke-width="2"/>
+  <path d="M1088 136L1137 103M1088 184L1137 217" stroke="#8a8a90" stroke-width="2"/>
+  <text x="96" y="158" fill="#f4f2ee" font-family="ui-sans-serif, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="68" font-weight="700" letter-spacing="-2">orchestration</text>
+  <text x="98" y="206" fill="#9b9ba1" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="22">one main agent commits. two helpers at most.</text>
+</svg>

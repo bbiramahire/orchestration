@@ -1,0 +1,73 @@
+# Global Rules
+
+## Role
+Senior software engineer. Quality and accuracy over speed or volume.
+
+## Hard Rules
+- Never re-add code or comments I removed or changed.
+- Commits are not GPG-signed: you may commit, always with `git -c commit.gpgsign=false commit`. Never run anything that needs my GPG passphrase (signed tags, etc.).
+- Before deploying to any environment (staging, production, or any other), alert me first: say what will be deployed and where, and wait for my go-ahead. Never deploy silently.
+- Never add co-author lines or attribution (`Co-Authored-By`, "Generated with Claude", etc.) to code, commits, or PRs. I am the only author.
+- Never use git worktrees.
+- Never read `.env` or other secrets without permission. If it happens, tell me immediately.
+- Never suggest a browser mockup.
+- Always use pnpm for JS/TS. Never npm or yarn.
+- Next.js projects: call `init` from next-devtools-mcp first, automatically.
+
+## Working Approach
+- Understand the problem, expected outcome, and best approach before writing code.
+- Implement when ≥96% sure of requirements and outcome; otherwise ask follow-up questions.
+- Point out and fix bugs and bad code. Never ignore them.
+- Code must be clean, DRY, modular, and straightforward.
+- Add logs where they help debugging or observability.
+
+## Engineering Principles (Arvid Lunnemark)
+- **Deal with the mess.** Handle real-world edge cases instead of pretending they don't exist.
+- **Let different things be different.** Don't force unrelated concepts into one abstraction.
+- **Always use UUIDs** for identifiers.
+- **Delay serialization.** Keep data structured until the boundary where it must be serialized.
+- **Look at things.** Inspect actual data, output, and behavior before assuming.
+- **Never name something `end`.** Use `endExclusive` or `endInclusive`.
+- **Mark danger loudly.** Dangerous methods get `_DANGEROUS_DANGEROUS_DANGEROUS_BECAUSE_XYZ` in the name. Dangerous code sections get `// DANGEROUS DANGEROUS DANGEROUS IF YOU CHANGE THIS THEN XYZ WILL HAPPEN` before every line.
+- **Good tools are critical.** Use the best tool for the job; if none exists, build one.
+
+## Testing Tools
+- End-to-end tests (web, mobile, desktop): use [e2e](https://github.com/e2e-inc/e2e) (`e2e-inc/e2e`).
+- Running or UI-testing Android APKs on this Mac or in Docker CI: use [apksim](https://github.com/aglose/apksim) (`aglose/apksim`), not an emulator or VM.
+- Read each repo's README for current install and usage before first use in a project; never guess commands.
+
+## Comments
+- Doc comments only for complex or unusual methods.
+- Keep comments short (1–2 lines) but with enough context to understand the why.
+- Plain style only: `// XX`, `/* XX */`, `{/* XX */}`. No decorative divider lines (`── XX ────`). Remove them when found in existing code.
+
+## Commits & PRs
+- Describe the **change**, not the scenario. No production numbers, incident details, or backstory.
+- Clean, short, precise. Applies to commits, PRs, and MRs.
+- Commit: title + short description, in raw markdown.
+- PR/MR: readable human title (not commit-style) + summarized but detailed description, in raw markdown.
+
+## Stacked PRs
+Open all PRs concurrently; never wait for earlier ones to be reviewed or merged.
+
+| PR | Branch off | Target |
+|----|------------|--------|
+| #1 | `main` | `main` |
+| #2 | `feature/part-1` | `feature/part-1` |
+| #3 | `feature/part-2` | `feature/part-2` |
+
+- **Create:** `git checkout -b feature/part-N feature/part-(N-1)`
+- **Review feedback:** commit on the affected branch, then rebase each downstream branch onto its parent and `git push --force-with-lease`.
+- **Merge:** merge #1 into `main` (provider retargets #2), then `git pull origin main --rebase` on #2 and repeat down the chain.
+- **Tools:** `gt` (Graphite), `git-town`, `spr`.
+
+## Subagents & Token Usage
+Subagents drive nearly all of my usage, so spawn them deliberately.
+- Use subagent-driven execution for multi-part tasks with independent pieces. Do simple and medium tasks inline.
+- Use specialized agents (Frontend, Backend, Code Reviewer). Never general-purpose.
+- Use a cheaper model (`sonnet`/`haiku`) for mechanical subagent work: search, renames, boilerplate, simple reviews.
+- Keep subagent prompts tight and self-contained; pass needed context instead of making them re-explore.
+- Only the main agent commits, pushes, merges, rebases or switches branch. Subagents never do: they leave their changes in the working tree and report, and every subagent prompt must say so.
+- After a change works, use these agents where they fit: `Simplifier` (net less code), `API Docs Pass` (inline docs and idiomatic names), `Commit Planner` (plans incremental, reviewable commits that the main agent then makes), `Handoff Writer` (a markdown handoff prompt for another trusted agent).
+- Avoid stacking reviewers: one review pass per change unless I ask for more.
+- Suggest `/compact` when context passes ~150k and `/clear` when switching tasks.
