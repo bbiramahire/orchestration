@@ -47,6 +47,14 @@ Senior software engineer. Quality and accuracy over speed or volume.
 - Commit: title + short description, in raw markdown.
 - PR/MR: readable human title (not commit-style) + summarized but detailed description, in raw markdown.
 
+## Tasks & Documents
+Anything written for other people must be concise, self-explanatory and standalone: tasks (Jira, Linear, GitHub, GitLab, etc.), documents (PDF, PPTX, DOCX, etc.), wiki pages, messages.
+- **Standalone.** A reader with no access to this conversation, the plan or the code can act on it. Never just "see the plan" or a bare link; say what it is, then link.
+- **Self-explanatory.** Title says what is delivered. Expand jargon and abbreviations once. Name things exactly as they are named in the system.
+- **Concise.** Short sentences, bullets over paragraphs, no filler, no backstory. Cut anything the reader does not need to act.
+- **Tasks** carry: what and why, scope, done-when (checkable), dependencies, references. One task, one outcome.
+- **Documents** lead with the conclusion or the ask; one idea per slide or section; every figure labelled with its unit and source.
+
 ## Stacked PRs
 Open all PRs concurrently; never wait for earlier ones to be reviewed or merged.
 

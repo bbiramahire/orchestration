@@ -5,6 +5,7 @@
 <p align="center">
   <img alt="Claude Code" src="https://img.shields.io/badge/Claude%20Code-rules%20%2B%20agents-d97757.svg?style=for-the-badge&labelColor=000000" />
   <img alt="Agents: 4" src="https://img.shields.io/badge/agents-4-green.svg?style=for-the-badge&labelColor=000000" />
+  <a href="./LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-green.svg?style=for-the-badge&labelColor=000000" /></a>
   <img alt="Subagents: 2 at most" src="https://img.shields.io/badge/subagents-2%20at%20most-blue.svg?style=for-the-badge&labelColor=000000" />
 </p>
 
@@ -56,6 +57,8 @@ Prefer to pick and choose? Copy any file from [`agents/`](./agents) into
 ## Agents
 
 Each one is a single pass over work that already runs. None of them commits.
+The prompts behind them are [Mitchell Hashimoto](https://github.com/mitchellh)'s; I turned
+them into agents and added the no-commit rule.
 
 | Agent | When | What it does |
 |---|---|---|
@@ -74,6 +77,7 @@ Each one is a single pass over work that already runs. None of them commits.
 | Comments | Short, plain, only where the why is not obvious. |
 | Commits and PRs | Describe the change, not the scenario. |
 | Stacked PRs | Open every PR in the stack at once; rebase downstream on review feedback. |
+| Tasks and documents | Tickets, PDFs and slides are concise, self-explanatory and standalone: a reader with no other context can act on them. |
 | Subagents and usage | Specialised agents, cheaper models for mechanical work, tight prompts, one review. |
 
 ## What I use with it
@@ -96,3 +100,12 @@ CLAUDE.md      the rules, as used
 agents/        the four pass agents
 install.sh     copies both into ~/.claude
 ```
+
+## Contributing
+
+Issues and pull requests are welcome. Read [CONTRIBUTING.md](./CONTRIBUTING.md) and the
+[Code of Conduct](./CODE_OF_CONDUCT.md) first. Changes are listed in the [changelog](./CHANGELOG.md).
+
+## License
+
+[MIT](./LICENSE)
