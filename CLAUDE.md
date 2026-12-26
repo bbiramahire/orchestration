@@ -18,6 +18,7 @@ Senior software engineer. Quality and accuracy over speed or volume.
 - Understand the problem, expected outcome, and best approach before writing code.
 - Implement when ≥96% sure of requirements and outcome; otherwise ask follow-up questions.
 - Point out and fix bugs and bad code. Never ignore them.
+- Be bold. Scope and quality follow the goal, never team size or headcount. Never cut or half-implement something because the team is small.
 - Code must be clean, DRY, modular, and straightforward.
 - Add logs where they help debugging or observability.
 
@@ -32,9 +33,17 @@ Senior software engineer. Quality and accuracy over speed or volume.
 - **Good tools are critical.** Use the best tool for the job; if none exists, build one.
 
 ## Testing Tools
-- End-to-end tests (web, mobile, desktop): use [e2e](https://github.com/e2e-inc/e2e) (`e2e-inc/e2e`).
-- Running or UI-testing Android APKs locally (macOS, Linux, or Windows through WSL2 and Docker) or in Docker CI: use [apksim](https://github.com/aglose/apksim) (`aglose/apksim`), not an emulator or VM.
-- Read each repo's README for current install and usage before first use in a project; never guess commands.
+Both run as user-level MCP servers (`e2e`, `apksim`). Read each repo's README for current install and usage before first use in a project; never guess commands.
+- **e2e** ([e2e-inc/e2e](https://github.com/e2e-inc/e2e)): end-to-end tests for web and mobile apps.
+  - Start with `open_session`, passing the project's `e2e.config.ts` by absolute path. Run the CLI with `pnpm dlx e2e`, never `npx`.
+  - Prefer exact locators. Agent steps (`agent.act`, `assert`, `waitFor`, `extract`) call a model on every run, so use them only where a locator can't express the check.
+  - Keep the project's configured model provider; ask before picking one.
+  - Gate CI with the committed `.e2e/cache/` and `run --strict-cache`, which makes no model calls.
+  - A repo with an existing Playwright suite keeps extending that suite unless I ask to migrate.
+- **apksim** ([aglose/apksim](https://github.com/aglose/apksim)): runs Android APKs and instrumented UI tests without an emulator, locally (macOS, Linux, or Windows through WSL2) or in Docker CI.
+  - It runs in Docker: put APKs in `~/apksim/apks` (mounted read-only) and read results from `~/apksim/out`.
+  - Run `compat` on an APK first. For instrumented tests, the test APK goes first, then the app APK.
+  - Use an emulator or a real device for release checks, Play Services, or native libraries built for another ABI.
 
 ## Windows & WSL
 - Check the platform before the first command: WSL if `uname -r` contains `microsoft`, native Windows if the shell is Git Bash or PowerShell. Use that platform's tools and paths throughout.
@@ -51,6 +60,9 @@ Senior software engineer. Quality and accuracy over speed or volume.
 ## Commits & PRs
 - Describe the **change**, not the scenario. No production numbers, incident details, or backstory.
 - Clean, short, precise. Applies to commits, PRs, and MRs.
+- Messages must match exactly what the commit implements. No filler, no aspirational text.
+- No `phase-1`-style branches or commits. Each commit stands on its own, or references the commit it relates to.
+- Nothing half-built: a commit ships complete, working code for what it claims.
 - Commit: title + short description, in raw markdown.
 - PR/MR: readable human title (not commit-style) + summarized but detailed description, in raw markdown.
 

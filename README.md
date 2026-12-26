@@ -89,11 +89,11 @@ them into agents and added the no-commit rule.
 | Section | In short |
 |---|---|
 | Hard rules | Never re-add what I removed. Unsigned commits, no attribution lines. No worktrees. No reading secrets. pnpm only. Alert before deploys. |
-| Working approach | Understand first. Fix bad code when you see it. Clean, DRY, modular. Log where it helps. |
+| Working approach | Understand first. Fix bad code when you see it. Be bold: scope follows the goal, not headcount. Clean, DRY, modular. Log where it helps. |
 | Engineering principles | Deal with the mess. Let different things be different. UUIDs. Delay serialization. Look at things. Never name something `end`. Mark danger loudly. |
 | Windows and WSL | Check the platform first. Linux tools and the Linux filesystem in WSL; Git Bash or PowerShell on Windows; never mix the two on one tree. |
 | Comments | Short, plain, only where the why is not obvious. |
-| Commits and PRs | Describe the change, not the scenario. |
+| Commits and PRs | Describe the change, not the scenario. Messages match the commit exactly; every commit complete on its own. |
 | Stacked PRs | Open every PR in the stack at once; rebase downstream on review feedback. |
 | Tasks and documents | Tickets, PDFs and slides are concise, self-explanatory and standalone: a reader with no other context can act on them. |
 | Subagents and usage | Specialised agents, cheaper models for mechanical work, tight prompts, one review. |

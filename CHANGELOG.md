@@ -17,6 +17,8 @@ All notable changes to this project are recorded here. The format follows
 
 ### Changed
 - apksim rule and README no longer assume a Mac.
+- Testing tools: detailed e2e and apksim usage notes.
+- Working approach: be bold, scope follows the goal. Commits: messages match the change, no phase branches, nothing half-built.
 
 ## 0.1.0 - 2026-12-25
 
