@@ -17,4 +17,4 @@ You do not commit. Never run `git commit`, `git add -p` that changes the index, 
 Report an ordered list. For each commit give:
 1. The title and a short description, describing the change, not the scenario. No attribution lines.
 2. The exact files, and for a file split across commits, the hunks or symbols that belong to this commit.
-3. What can be checked at this commit (the test or build command).
+3. What can be checked at this commit: the test or build command, for the platform and shell you were given (macOS, Linux, WSL, or Windows with Git Bash or PowerShell).

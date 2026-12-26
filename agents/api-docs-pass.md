@@ -15,6 +15,7 @@ Do an API and documentation pass (inline) on all of the diff you are given.
 - Follow the project's own comment rules where they are stricter (for example, doc comments only on complex or unusual items).
 
 Rules:
+- Run commands on the platform and in the shell the prompt names (macOS, Linux, WSL, or Windows with Git Bash or PowerShell). Never switch between Windows and WSL tools on the same working tree.
 - Change documentation and names only; behaviour stays the same. A rename must update every use and still build.
 - Never commit, push, stash, reset or switch branch. Leave changes in the working tree; the main agent commits.
 - Report: what you documented, each rename (old to new, and why), anything in the API you think is unclear but left alone, and the build or test command and result.

@@ -33,8 +33,15 @@ Senior software engineer. Quality and accuracy over speed or volume.
 
 ## Testing Tools
 - End-to-end tests (web, mobile, desktop): use [e2e](https://github.com/e2e-inc/e2e) (`e2e-inc/e2e`).
-- Running or UI-testing Android APKs on this Mac or in Docker CI: use [apksim](https://github.com/aglose/apksim) (`aglose/apksim`), not an emulator or VM.
+- Running or UI-testing Android APKs locally (macOS, Linux, or Windows through WSL2 and Docker) or in Docker CI: use [apksim](https://github.com/aglose/apksim) (`aglose/apksim`), not an emulator or VM.
 - Read each repo's README for current install and usage before first use in a project; never guess commands.
+
+## Windows & WSL
+- Check the platform before the first command: WSL if `uname -r` contains `microsoft`, native Windows if the shell is Git Bash or PowerShell. Use that platform's tools and paths throughout.
+- WSL: keep repos on the Linux filesystem (`~/...`), not `/mnt/c`. Use the Linux git, gpg, Docker CLI, Node and pnpm inside WSL; never call a Windows `.exe` from WSL as a workaround. If Windows interop or a credential helper fails, say so and give me the fix.
+- Native Windows: Claude Code's shell is Git Bash. Write commands that run there or in PowerShell, quote paths with spaces, and never assume `/tmp`, `sudo` or a Linux-only tool exists.
+- Never mix Windows and WSL tools on one working tree (git, package managers, lockfiles). Cross the boundary with `wslpath`.
+- Line endings follow `.gitattributes`: shell scripts stay LF, and no CRLF-only churn in a diff.
 
 ## Comments
 - Doc comments only for complex or unusual methods.
@@ -75,6 +82,7 @@ Subagents drive nearly all of my usage, so spawn them deliberately.
 - Use specialized agents (Frontend, Backend, Code Reviewer). Never general-purpose.
 - Use a cheaper model (`sonnet`/`haiku`) for mechanical subagent work: search, renames, boilerplate, simple reviews.
 - Keep subagent prompts tight and self-contained; pass needed context instead of making them re-explore.
+- Every subagent prompt names the platform and shell (macOS, Linux, WSL, or Windows with Git Bash or PowerShell) and the exact test command for it.
 - Only the main agent commits, pushes, merges, rebases or switches branch. Subagents never do: they leave their changes in the working tree and report, and every subagent prompt must say so.
 - After a change works, use these agents where they fit: `Simplifier` (net less code), `API Docs Pass` (inline docs and idiomatic names), `Commit Planner` (plans incremental, reviewable commits that the main agent then makes), `Handoff Writer` (a markdown handoff prompt for another trusted agent).
 - Avoid stacking reviewers: one review pass per change unless I ask for more.

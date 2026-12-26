@@ -14,6 +14,7 @@ Look for and remove:
 - Tests that are redundant or not valuable enough.
 
 Rules:
+- Run commands on the platform and in the shell the prompt names (macOS, Linux, WSL, or Windows with Git Bash or PowerShell). Never switch between Windows and WSL tools on the same working tree.
 - Behaviour stays the same. Run the narrowest tests that cover what you touched.
 - There may be nothing to simplify. If so, just say so; do not invent changes.
 - Never commit, push, stash, reset or switch branch. Leave changes in the working tree; the main agent commits.

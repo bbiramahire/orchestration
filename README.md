@@ -41,15 +41,32 @@ The full text is in [`CLAUDE.md`](./CLAUDE.md). It is the file I use, unedited.
 
 ## Quick start
 
+macOS, Linux or WSL:
+
 ```bash
 git clone https://github.com/bbiramahire/orchestration.git
 cd orchestration
 ./install.sh
 ```
 
-`install.sh` copies `CLAUDE.md` to `~/.claude/CLAUDE.md` (your own is kept as
-`CLAUDE.md.bak`) and the agents to `~/.claude/agents/orchestration/`. Start a
+Windows (PowerShell), for Claude Code running natively on Windows:
+
+```powershell
+git clone https://github.com/bbiramahire/orchestration.git
+cd orchestration
+powershell -ExecutionPolicy Bypass -File .\install.ps1
+```
+
+Both copy `CLAUDE.md` to your Claude Code home (`~/.claude`, or `%USERPROFILE%\.claude`
+on Windows; your own is kept as `CLAUDE.md.bak`) and the agents to
+`agents/orchestration/` under it. Set `CLAUDE_HOME` to install somewhere else. Start a
 new Claude Code session to pick them up.
+
+On WSL, Claude Code in WSL and Claude Code on Windows read different homes, so
+`install.sh` fills both: the Linux `~/.claude` and your Windows profile's `.claude`.
+Pass `--no-windows` to skip the Windows side. If Windows interop is off, it says so;
+set `WIN_CLAUDE_HOME=/mnt/c/Users/<you>/.claude` or run `install.ps1` from Windows.
+Clone into the Linux filesystem (`~/`), not `/mnt/c`.
 
 Prefer to pick and choose? Copy any file from [`agents/`](./agents) into
 `~/.claude/agents/`, or paste the sections of `CLAUDE.md` you want into yours.
@@ -74,6 +91,7 @@ them into agents and added the no-commit rule.
 | Hard rules | Never re-add what I removed. Unsigned commits, no attribution lines. No worktrees. No reading secrets. pnpm only. Alert before deploys. |
 | Working approach | Understand first. Fix bad code when you see it. Clean, DRY, modular. Log where it helps. |
 | Engineering principles | Deal with the mess. Let different things be different. UUIDs. Delay serialization. Look at things. Never name something `end`. Mark danger loudly. |
+| Windows and WSL | Check the platform first. Linux tools and the Linux filesystem in WSL; Git Bash or PowerShell on Windows; never mix the two on one tree. |
 | Comments | Short, plain, only where the why is not obvious. |
 | Commits and PRs | Describe the change, not the scenario. |
 | Stacked PRs | Open every PR in the stack at once; rebase downstream on review feedback. |
@@ -89,7 +107,7 @@ them into agents and added the no-commit rule.
 | Language servers | `rust-analyzer-lsp`, `gopls-lsp` |
 | Specialised agents | [The Agency](https://github.com/msitarzewski/agency-agents) |
 | End-to-end tests | [e2e](https://github.com/e2e-inc/e2e) |
-| Android APKs on a Mac and in CI | [apksim](https://github.com/aglose/apksim) |
+| Android APKs on macOS, Linux, WSL2 and in CI | [apksim](https://github.com/aglose/apksim) |
 | Stacked PRs | `gt` (Graphite), `git-town`, `spr` |
 | JavaScript and TypeScript | pnpm |
 
@@ -98,7 +116,8 @@ them into agents and added the no-commit rule.
 ```text
 CLAUDE.md      the rules, as used
 agents/        the four pass agents
-install.sh     copies both into ~/.claude
+install.sh     copies both into ~/.claude (and the Windows profile on WSL)
+install.ps1    the same for Claude Code on Windows
 ```
 
 ## Contributing

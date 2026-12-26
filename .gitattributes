@@ -1,0 +1,4 @@
+# Keep LF everywhere so a Windows checkout still runs install.sh from WSL and the rules diff cleanly.
+* text=auto eol=lf
+*.ps1 text eol=crlf
+*.svg text eol=lf
